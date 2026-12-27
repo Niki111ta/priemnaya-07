@@ -3,44 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Приёмная № 07</title>
+  <title>Советский ломбард</title>
   <style>
     *{box-sizing:border-box}
-    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#152b24;color:#f0e7d3;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#28251a;color:#382a22;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
     canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
-    #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:#152b24;gap:18px}
-    h1{font-size:clamp(24px,5vw,38px);margin:0}.track{width:min(280px,75vw);height:4px;background:#36594b}.bar{height:100%;width:0;background:#bda574}#status{font-size:15px;max-width:340px;color:#c4c6ae}
+    #loading{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#28251a}
+    .office-card{width:min(440px,100%);display:grid;justify-items:center;gap:18px;padding:30px 20px;text-align:center;background:#f4e1bf;border:8px solid #845238;border-radius:8px;outline:3px solid #1f1814;box-shadow:inset 0 0 0 2px #c49650}
+    h1{font-size:clamp(24px,5vw,36px);margin:0;letter-spacing:1px}
+    .track{width:min(280px,100%);height:9px;padding:1px;background:#dcc5a6;border:1px solid #614533;border-radius:2px}
+    .bar{height:100%;width:0;background:#6f784b}
+    #status{font-size:14px;max-width:100%;overflow-wrap:anywhere;line-height:1.5;color:#6e5b4b}
   </style>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="0"></canvas>
   <div id="loading" role="status">
-    <h1>Приёмная № 07</h1>
-    <div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div>
-    <div id="status">Открываем приёмную…</div>
+    <div class="office-card">
+      <h1 id="game-title">Советский ломбард</h1>
+      <div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div>
+      <div id="status">Открываем приёмную…</div>
+    </div>
   </div>
   <script src="vk-bridge.min.js"></script>
   <script src="lombard-vk.js"></script>
-  <script src="Build/b23dd96997961653e2825455633aac82.loader.js" onerror="document.getElementById('status').textContent='Не удалось загрузить игру. Обновите страницу.'"></script>
+  <script src="Build/b23dd96997961653e2825455633aac82.loader.js" onerror="LombardVK.bootFailed()"></script>
   <script>
     if (typeof createUnityInstance === 'function') {
+      const maxPixelRatio = window.matchMedia('(pointer: coarse)').matches ? 2.5 : 1.5;
       createUnityInstance(document.getElementById('unity-canvas'), {
-        dataUrl: 'Build/e814c66944e5cc88307354a1a02ec319.data.unityweb',
-        frameworkUrl: 'Build/c308493d954ebdb46c59540535370a09.framework.js.unityweb',
-        codeUrl: 'Build/c8946692fcb1e414f18b3cb5a382d09e.wasm.unityweb',
+        dataUrl: 'Build/ce1b386c7c1679151329773d252c0207.data.unityweb',
+        frameworkUrl: 'Build/8e0c1feb09e25ab5edc2a4a20e23f285.framework.js.unityweb',
+        codeUrl: 'Build/96410e6813154b9b3b7555c7c649da8a.wasm.unityweb',
         streamingAssetsUrl: 'StreamingAssets',
         companyName: "Lombard",
         productName: "Lombard Reimagined",
         productVersion: "1.0",
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, maxPixelRatio)
       }, progress => {
         document.getElementById('bar').style.width = (progress * 100) + '%';
-      }).then(instance => {
-        window.unityInstance = instance;
-        document.getElementById('loading').remove();
-      }).catch(error => {
-        console.error(error);
-        document.getElementById('status').textContent = 'Не удалось запустить игру. Обновите страницу.';
+      }).then(instance => LombardVK.bindUnity(instance)).catch(error => {
+        LombardVK.bootFailed(error);
       });
     }
   </script>
